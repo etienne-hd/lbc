@@ -3,6 +3,7 @@
 ### Changed
 
 - Updated `curl_cffi`.
+- Updated random User Agent generation.
 
 ## 1.2.1
 

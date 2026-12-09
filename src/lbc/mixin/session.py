@@ -26,45 +26,57 @@ class SessionMixin:
         super().__init__(**kwargs)
 
     def _generate_user_agent(self) -> str:
-        # LBC;iOS;26.2;iPhone;phone;01234567-89AB-CDEF-0123-456789ABCDEF;wifi;101.44.0
-        # LBC;Android;11;Android SDK built for arm64;phone;0123456789ABCDEF;wifi;100.85.2
-        # LBC;<OS>;<OS_VERSION>;<MODEL>;phone;<DEVICE_ID>;wifi;<APP_VERSION>
+        # LBC;iOS;26.2;iPhone;phone;01234567-89AB-CDEF-0123-456789ABCDEF;wifi;101.44.0;0
+        # LBC;Android;11;Android SDK built for arm64;phone;0123456789ABCDEF;wifi;100.85.2;0
+        # LBC;<OS>;<OS_VERSION>;<MODEL>;phone;<DEVICE_ID>;wifi;<APP_VERSION>;0
         os = random.choice(["iOS", "Android"])
+
         if os == "iOS":
             os_version = random.choice(
                 [
-                    "18.0",
-                    "18.1",
-                    "18.2",
-                    "18.3",
-                    "18.4",
-                    "18.5",
-                    "18.6",
-                    "18.7",
-                    "18.7.3",
-                    "26.0",
-                    "26.1",
-                    "26.2",
+                    "18.7.12",
+                    "26.6.1",
+                    "26.6.2",
+                    "26.7.2",
+                    "26.7.3",
+                    "27.0",
+                    "27.0.1",
+                    "27.1",
+                    "27.2",
+                    "27.2.1",
                 ]
             )
+
             model = "iPhone"
             device_id = str(uuid.uuid4())
+
             app_version = random.choice(
                 [
-                    "101.45.0",
-                    "101.44.0",
-                    "101.43.1",
-                    "101.43.0",
-                    "101.42.1",
-                    "101.42.0",
-                    "101.41.0",
-                    "101.40.0",
-                    "101.39.0",
-                    "101.38.0",
+                    "101.93.0",
+                    "101.92.1",
+                    "101.92.0",
+                    "101.91.0",
+                    "101.90.0",
+                    "101.89.0",
+                    "101.88.0",
+                    "101.87.0",
+                    "101.86.0",
+                    "101.85.1",
                 ]
             )
+
         else:
-            os_version = random.choice(["11", "12", "13", "14", "15"])
+            os_version = random.choice(
+                [
+                    "12",
+                    "13",
+                    "14",
+                    "15",
+                    "16",
+                    "17",
+                ]
+            )
+
             model = random.choice(
                 [
                     "SM-G991B",
@@ -73,7 +85,6 @@ class SessionMixin:
                     "SM-S911B",
                     "SM-S916B",
                     "SM-S918B",
-                    "SM-A505F",
                     "SM-A546B",
                     "SM-A137F",
                     "SM-M336B",
@@ -93,21 +104,28 @@ class SessionMixin:
                     "POCO F3",
                     "POCO F4",
                     "POCO X3 Pro",
-                    "ONEPLUS A6003",
-                    "ONEPLUS A6013",
-                    "ONEPLUS A5000",
-                    "ONEPLUS A5010",
                     "OnePlus 8",
                     "OnePlus 9",
                     "OnePlus 10 Pro",
                     "OnePlus Nord",
                 ]
             )
+
             device_id = uuid.uuid4().hex[:16]
+
             app_version = random.choice(
-                ["100.85.2", "100.84.1", "100.83.1", "100.82.0", "100.81.1"]
+                [
+                    "100.136.0",
+                    "100.135.0",
+                    "100.134.2",
+                    "100.133.1",
+                    "100.132.0",
+                    "100.131.1",
+                ]
             )
-        return f"LBC;{os};{os_version};{model};phone;{device_id};wifi;{app_version}"
+            return (
+                f"LBC;{os};{os_version};{model};phone;{device_id};wifi;{app_version};0"
+            )
 
     def _init_session(
         self,
