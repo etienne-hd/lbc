@@ -1,4 +1,7 @@
+import base64
+import json
 import random
+import secrets
 import uuid
 
 from curl_cffi import BrowserTypeLiteral, requests
@@ -127,6 +130,18 @@ class SessionMixin:
                 f"LBC;{os};{os_version};{model};phone;{device_id};wifi;{app_version};0"
             )
 
+    def _generate_x_lbc_experiment(self) -> str:
+        payload = {
+            "experiment_visitor_id": secrets.token_hex(32),
+            "experiment_user_id": secrets.token_hex(32),
+            "rollout_user_id": secrets.token_hex(16),
+            "version": 2,
+            "rollout_visitor_id": str(uuid.uuid4()).upper(),
+        }
+
+        data = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+        return base64.b64encode(data).decode("ascii")
+
     def _init_session(
         self,
         proxy: Proxy | None = None,
@@ -167,6 +182,7 @@ class SessionMixin:
         session.headers.update(
             {
                 "User-Agent": self._generate_user_agent(),
+                "x-lbc-experiment": self._generate_x_lbc_experiment(),
                 "Sec-Fetch-Dest": "empty",
                 "Sec-Fetch-Mode": "cors",
                 "Sec-Fetch-Site": "same-site",

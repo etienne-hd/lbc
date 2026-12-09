@@ -1,5 +1,9 @@
 ## 1.2.2
 
+### Fix
+
+- Add the missing `x-lbc-experiment` header to session, fixing a 403 error. #29
+
 ### Changed
 
 - Updated `curl_cffi`.
