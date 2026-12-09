@@ -1,3 +1,9 @@
+## 1.2.2
+
+### Changed
+
+- Updated `curl_cffi`.
+
 ## 1.2.1
 
 ### Fixed
