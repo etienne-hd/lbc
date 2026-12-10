@@ -8,6 +8,7 @@
 
 - Updated `curl_cffi`.
 - Updated random User Agent generation.
+- Updated impersonate list.
 
 ## 1.2.1
 
