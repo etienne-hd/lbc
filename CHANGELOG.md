@@ -1,3 +1,9 @@
+## 1.2.3
+
+### Changed
+
+- Updated impersonate list.
+
 ## 1.2.2
 
 ### Fix
