@@ -165,8 +165,8 @@ class SessionMixin:
         if impersonate is None:  # Pick a random browser client
             impersonate = random.choice(
                 [
-                    "chrome_android",
-                    "safari",
+                    "chrome99_android",
+                    "tor145",
                 ]
             )
 

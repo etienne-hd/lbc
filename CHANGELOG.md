@@ -1,3 +1,9 @@
+## 1.2.4
+
+### Changed
+
+- Updated impersonate list. #31
+
 ## 1.2.3
 
 ### Changed
