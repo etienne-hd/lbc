@@ -126,9 +126,7 @@ class SessionMixin:
                     "100.131.1",
                 ]
             )
-            return (
-                f"LBC;{os};{os_version};{model};phone;{device_id};wifi;{app_version};0"
-            )
+        return f"LBC;{os};{os_version};{model};phone;{device_id};wifi;{app_version};0"
 
     def _generate_x_lbc_experiment(self) -> str:
         payload = {
