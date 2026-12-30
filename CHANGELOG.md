@@ -1,3 +1,9 @@
+## 1.2.5
+
+### Fix
+
+- Return the User-Agent for iOS. #33
+
 ## 1.2.4
 
 ### Changed
